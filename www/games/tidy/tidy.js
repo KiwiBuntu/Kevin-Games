@@ -6,8 +6,9 @@
   const canvas = $('#room');
   const ctx = canvas.getContext('2d');
   const INK = '#2b2d42';
+  const FONT = '"Fredoka", "Comic Sans MS", system-ui, sans-serif';
   const EMOJI = '"Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
-  const NUMBERS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  const NUMBERS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
   const HINT_AFTER = 15; // seconds without putting anything away
 
   let saved = { level: 1 };
@@ -146,7 +147,7 @@
   // where each thing sits inside a cubby
   function slots(need, w, h) {
     let best = null;
-    const top = Math.min(22, h * 0.18); // room for the tick
+    const top = Math.min(34, h * 0.3); // room for the "2 / 6" label
     for (let cols = 1; cols <= need; cols++) {
       const rows = Math.ceil(need / cols);
       const s = Math.min((w - 10) / cols, (h - top - 6) / rows);
@@ -241,8 +242,7 @@
     const dropK = grab && grab.moved && overShelf(grab.t.y) && grab.t.kind >= 0 && !done(grab.t.kind) ? grab.t.kind : -1;
     jobs.forEach((j, k) => {
       const cb = vw.cubbies[k];
-      const finished = done(k);
-      if ((k === current && !finished) || k === dropK) {
+      if ((k === current && !done(k)) || k === dropK) {
         ctx.save();
         ctx.lineWidth = 5;
         ctx.strokeStyle = k === dropK ? '#7cff6b' : `rgba(255, 243, 107, ${0.6 + 0.4 * Math.sin(time * 5)})`;
@@ -263,12 +263,22 @@
         const p = cb.spots[i];
         ctx.drawImage(s.c, cb.x + p.x - s.css / 2, cb.y + p.y - s.css / 2, s.css, s.css);
       }
-      if (finished) {
-        ctx.font = `${Math.min(26, cb.h * 0.22)}px ${EMOJI}`;
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'top';
-        ctx.fillText('✅', cb.x + cb.w - 3, cb.y + 3);
-      }
+      // how many found / how many needed, as numbers
+      const full = finished(k);
+      const lh = Math.min(34, cb.h * 0.3) - 6;
+      ctx.font = `700 ${Math.round(lh * 0.85)}px ${FONT}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const label = `${j.got} / ${j.need}`;
+      const lw = ctx.measureText(label).width + lh * 0.9;
+      ctx.fillStyle = full ? '#5cd65c' : k === current ? '#ffd60a' : '#fff';
+      roundRect(ctx, cb.x + cb.w / 2 - lw / 2, cb.y + 4, lw, lh, lh / 2);
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+      ctx.fillStyle = INK;
+      ctx.fillText(label, cb.x + cb.w / 2, cb.y + 4 + lh / 2 + 1);
     });
 
     // the floor, bottom of the pile first
@@ -536,7 +546,7 @@
   function updateBadge() {
     const j = jobs[current];
     $('#job-pic').textContent = j.e;
-    $('#job-left').textContent = Math.max(0, j.need - j.got - j.coming);
+    $('#job-left').textContent = `${j.got} / ${j.need}`;
     const left = things.filter(t => t.kind >= 0 && (t.state === 'floor' || t.state === 'inside')).length;
     $('#mess-left').textContent = left;
   }

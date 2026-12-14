@@ -13,6 +13,9 @@ const Mess = (() => {
         ['🚕', 'taxi', 'taxis'], ['🚙', 'blue car', 'blue cars'], ['🏀', 'basketball', 'basketballs'],
         ['🎾', 'tennis ball', 'tennis balls'], ['🦕', 'long-neck dinosaur', 'long-neck dinosaurs'],
         ['🚓', 'police car', 'police cars'], ['🚒', 'fire engine', 'fire engines'], ['🐊', 'crocodile', 'crocodiles'],
+        ['🦄', 'unicorn', 'unicorns'], ['🐸', 'frog', 'frogs'], ['🥁', 'drum', 'drums'], ['🎺', 'trumpet', 'trumpets'],
+        ['🚁', 'helicopter', 'helicopters'], ['✈️', 'aeroplane', 'aeroplanes'], ['⛵', 'sailing boat', 'sailing boats'], ['🚜', 'tractor', 'tractors'],
+        ['🏐', 'volleyball', 'volleyballs'], ['🪃', 'boomerang', 'boomerangs'], ['🐙', 'octopus', 'octopuses'],
       ],
     },
     {
@@ -24,6 +27,8 @@ const Mess = (() => {
         ['🎩', 'top hat', 'top hats'], ['👒', 'sun hat', 'sun hats'], ['🧣', 'scarf', 'scarves'], ['👗', 'dress', 'dresses'],
         ['🩴', 'jandal', 'jandals'], ['🕶️', 'pair of sunglasses', 'sunglasses'], ['🎒', 'school bag', 'school bags'],
         ['👔', 'shirt and tie', 'shirts and ties'], ['🧥', 'coat', 'coats'],
+        ['🥿', 'slipper', 'slippers'], ['👘', 'dressing gown', 'dressing gowns'], ['🩲', 'pair of undies', 'undies'], ['👛', 'purse', 'purses'],
+        ['⛑️', 'helmet', 'helmets'], ['👓', 'pair of glasses', 'glasses'], ['🪖', 'army helmet', 'army helmets'],
       ],
     },
     {
@@ -35,6 +40,8 @@ const Mess = (() => {
         ['🍩', 'doughnut', 'doughnuts'], ['🍅', 'tomato', 'tomatoes'], ['🍒', 'cherry', 'cherries'], ['🥦', 'broccoli', 'broccolis'],
         ['🍇', 'bunch of grapes', 'bunches of grapes'], ['🍐', 'pear', 'pears'], ['🍊', 'orange', 'oranges'], ['🍋', 'lemon', 'lemons'],
         ['🍓', 'strawberry', 'strawberries'], ['🍏', 'green apple', 'green apples'], ['☕', 'cup', 'cups'], ['🥛', 'glass of milk', 'glasses of milk'],
+        ['🍉', 'watermelon', 'watermelons'], ['🍍', 'pineapple', 'pineapples'], ['🥝', 'kiwifruit', 'kiwifruit'], ['🥑', 'avocado', 'avocados'],
+        ['🌽', 'corn cob', 'corn cobs'], ['🥐', 'croissant', 'croissants'], ['🧁', 'cupcake', 'cupcakes'], ['🍦', 'ice cream', 'ice creams'], ['🥔', 'potato', 'potatoes'],
       ],
     },
     {
@@ -46,6 +53,8 @@ const Mess = (() => {
         ['✂️', 'pair of scissors', 'scissors'], ['📏', 'ruler', 'rulers'], ['📎', 'paper clip', 'paper clips'], ['🎨', 'paint palette', 'paint palettes'],
         ['🖊️', 'pen', 'pens'], ['📐', 'triangle ruler', 'triangle rulers'], ['📓', 'notebook', 'notebooks'], ['🧽', 'sponge', 'sponges'],
         ['🎵', 'music note', 'music notes'], ['⭐', 'star', 'stars'],
+        ['🖼️', 'picture', 'pictures'], ['📒', 'yellow book', 'yellow books'], ['🗒️', 'notepad', 'notepads'], ['✉️', 'envelope', 'envelopes'],
+        ['🧶', 'ball of wool', 'balls of wool'], ['🎀', 'ribbon', 'ribbons'], ['🔍', 'magnifying glass', 'magnifying glasses'], ['🗺️', 'map', 'maps'],
       ],
     },
     {
@@ -57,17 +66,19 @@ const Mess = (() => {
         ['⚙️', 'cog', 'cogs'], ['🪜', 'ladder', 'ladders'], ['🚲', 'bike', 'bikes'], ['🛴', 'scooter', 'scooters'],
         ['🏏', 'cricket bat', 'cricket bats'], ['🧯', 'fire extinguisher', 'fire extinguishers'], ['🪴', 'pot plant', 'pot plants'],
         ['🔑', 'key', 'keys'], ['🧹', 'broom', 'brooms'],
+        ['⛏️', 'pick', 'picks'], ['🔋', 'battery', 'batteries'], ['💡', 'light bulb', 'light bulbs'], ['🪝', 'hook', 'hooks'],
+        ['🧴', 'bottle', 'bottles'], ['🏓', 'ping pong bat', 'ping pong bats'], ['🛞', 'wheel', 'wheels'], ['🥅', 'goal net', 'goal nets'],
       ],
     },
   ];
 
   // things that are easy to mix up: from level 4 these turn up together
   const LOOKALIKES = [
-    ['🚗', '🚕', '🚙', '🚓'], ['⚽', '🏀', '🎾'], ['🦖', '🦕', '🐊'], ['🚂', '🚒'],
-    ['👟', '🥾', '🩴'], ['🧢', '🎩', '👒'], ['👕', '👔', '🧥'], ['👖', '🩳'],
-    ['🍎', '🍅', '🍒', '🍓'], ['🍏', '🍐'], ['🍊', '🍋'], ['☕', '🥛'],
-    ['📕', '📗', '📘', '📙', '📓'], ['✏️', '🖍️', '🖊️', '🖌️'], ['📏', '📐'],
-    ['🔨', '🪛', '🔧'], ['⚙️', '🔩'], ['🚲', '🛴'],
+    ['🚗', '🚕', '🚙', '🚓'], ['⚽', '🏀', '🎾', '🏐'], ['🦖', '🦕', '🐊'], ['🚂', '🚒', '🚜'], ['🚁', '✈️'],
+    ['👟', '🥾', '🩴'], ['🧢', '🎩', '👒', '⛑️', '🪖'], ['🕶️', '👓'], ['👕', '👔', '🧥'], ['👖', '🩳'],
+    ['🍎', '🍅', '🍒', '🍓'], ['🍏', '🍐', '🥝', '🥑'], ['🍊', '🍋'], ['☕', '🥛'],
+    ['📕', '📗', '📘', '📙', '📒', '📓'], ['✏️', '🖍️', '🖊️', '🖌️'], ['📏', '📐'],
+    ['🔨', '🪛', '🔧', '⛏️'], ['⚙️', '🔩'], ['🚲', '🛴'],
   ];
 
   const rand = (a, b) => a + Math.random() * (b - a);
@@ -78,13 +89,13 @@ const Mess = (() => {
   // How big level n is. Grows steadily, tops out around level 16.
   function shape(n) {
     return {
-      kinds: Math.min(10, 3 + Math.floor((n - 1) / 2)),
-      lo: Math.min(6, 3 + Math.floor(n / 4)),
-      hi: Math.min(9, 4 + Math.floor(n / 2)),
+      kinds: Math.min(12, 4 + Math.floor((n - 1) / 2)),
+      lo: Math.min(8, 4 + Math.floor(n / 3)),
+      hi: Math.min(10, 5 + Math.floor(n / 2)),
       boxes: n < 3 ? 0 : Math.min(3, 1 + Math.floor((n - 3) / 3)),
       lookalikes: n >= 4,
       kitten: n >= 2,
-      cover: Math.min(2.3, 0.85 + n * 0.09), // how many times over the floor is covered
+      cover: Math.min(2.6, 1.1 + n * 0.1), // how many times over the floor is covered
     };
   }
 
