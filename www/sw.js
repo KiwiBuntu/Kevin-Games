@@ -1,6 +1,6 @@
 // Offline support: keeps a copy of every file, and refreshes it in the background.
 // Don't edit VERSION by hand: run bump.sh, which also puts the number on the script links.
-const VERSION = 'kg-v50';
+const VERSION = 'kg-v51';
 const FILES = [
   './',
   './index.html',
@@ -115,6 +115,7 @@ const NUMBER = VERSION.split('-v')[1];
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
+  if (!url.protocol.startsWith('http')) return; // browser extensions' own files: can't be cached, not ours
   const ours = url.origin === location.origin;
   const v = ours && url.searchParams.get('v');
   const otherVersion = !!v && v !== NUMBER;
