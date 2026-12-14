@@ -26,7 +26,11 @@ www/                    ← upload this folder to the web server
 ├── games/cubes/        ← Cube Pop
 ├── games/potions/      ← Potion Sort
 ├── games/candy/        ← Candy Pop
-└── games/pet/          ← My Pet
+├── games/pet/          ← My Pet
+├── games/connect/      ← Connect
+├── games/boxes/        ← Dots & Boxes
+├── games/rally/        ← Rally
+└── games/tidy/         ← Tidy Up
 ```
 
 ## Test locally

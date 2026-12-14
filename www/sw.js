@@ -1,6 +1,6 @@
 // Offline support: serve from cache straight away, refresh the cache in the background.
 // Bump VERSION whenever files are added so phones pick up the new list.
-const VERSION = 'kg-v46';
+const VERSION = 'kg-v47';
 const FILES = [
   './',
   './index.html',
@@ -87,6 +87,9 @@ const FILES = [
   './games/rally/index.html',
   './games/rally/track.js',
   './games/rally/rally.js',
+  './games/tidy/index.html',
+  './games/tidy/items.js',
+  './games/tidy/tidy.js',
 ];
 
 self.addEventListener('install', e => {

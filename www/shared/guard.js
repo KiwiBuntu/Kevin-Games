@@ -14,6 +14,7 @@ const Guard = (() => {
     ['garage', '🅿️', 'Parking Garage'], ['read', '📚', 'Read Along'], ['tower', '🦸', 'Number Tower'],
     ['cubes', '🧊', 'Cube Pop'], ['potions', '🧪', 'Potion Sort'], ['candy', '🍬', 'Candy Pop'], ['pet', '🐣', 'My Pet'],
     ['connect', '🔴', 'Connect'], ['boxes', '🟦', 'Dots & Boxes'], ['rally', '🏎️', 'Rally'],
+    ['tidy', '🧹', 'Tidy Up'],
   ].map(([key, emoji, name]) => ({ key, emoji, name }));
 
   const TICK = 5;          // seconds between checks

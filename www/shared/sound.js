@@ -247,6 +247,17 @@ const Sound = (() => {
         }, { once: true, capture: true });
       }, 700);
     },
+    // Box tipped over: a soft thump and a rattle
+    thump() {
+      tone({ freq: 140, to: 60, type: 'sine', dur: 0.25, vol: 0.35 });
+      noise({ dur: 0.18, vol: 0.3, freq: 300 });
+      for (let i = 0; i < 4; i++) noise({ dur: 0.05, vol: 0.1, freq: 1500 + i * 400, delay: 0.12 + i * 0.07 });
+    },
+    // A kitten surprised in the pile
+    meow() {
+      tone({ freq: 620, to: 900, type: 'triangle', dur: 0.18, vol: 0.14, vibrato: 9 });
+      tone({ freq: 900, to: 520, type: 'triangle', dur: 0.32, vol: 0.14, delay: 0.17, vibrato: 9 });
+    },
     sparkle() {
       [1319, 1568, 2093].forEach((f, i) => tone({ freq: f, type: 'sine', dur: 0.15, vol: 0.1, delay: i * 0.07 }));
     },
