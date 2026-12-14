@@ -50,7 +50,8 @@ Then open http://localhost:8081 (or http://<this-machine's-ip>:8081 from the tab
 
 ## Updating
 
-After changing files, bump `VERSION` in `www/sw.js` (e.g. `kg-v2`) so installed copies fetch the new files.
+After changing files, run `./bump.sh`, then copy `www/` to the server. It adds one to `VERSION` in `www/sw.js`
+and puts the same number on every script and stylesheet link (`tidy.js?v=50`), so devices load the new files.
 New games need their files added to the `FILES` list in `sw.js` and a tile in `www/index.html`.
 
 ## Game ideas

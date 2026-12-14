@@ -1,6 +1,6 @@
-// Offline support: serve from cache straight away, refresh the cache in the background.
-// Bump VERSION whenever files are added so phones pick up the new list.
-const VERSION = 'kg-v48';
+// Offline support: keeps a copy of every file, and refreshes it in the background.
+// Don't edit VERSION by hand: run bump.sh, which also puts the number on the script links.
+const VERSION = 'kg-v50';
 const FILES = [
   './',
   './index.html',
@@ -93,7 +93,9 @@ const FILES = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // 'reload' skips the browser's own cache, which may still hold old copies of shared files
+  const files = FILES.map(f => new Request(f, { cache: 'reload' }));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(files)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -104,18 +106,31 @@ self.addEventListener('activate', e => {
   );
 });
 
+// Pages come from the server when there is one, so an update shows the first time a game is opened.
+// Everything else comes from the cache straight away. Script and stylesheet links carry the version
+// (?v=50): a link from a newer page than this cache goes to the server instead of getting the old file.
+const PAGE_WAIT = 3000; // ms to wait for the server on slow wifi before using the saved page
+const NUMBER = VERSION.split('-v')[1];
+
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  const ours = url.origin === location.origin;
+  const v = ours && url.searchParams.get('v');
+  const otherVersion = !!v && v !== NUMBER;
   e.respondWith(
     caches.open(VERSION).then(async cache => {
-      const cached = await cache.match(e.request, { ignoreSearch: true });
-      const fresh = fetch(e.request)
+      const cached = await cache.match(e.request, { ignoreSearch: ours });
+      // 'no-cache' checks with the server, so a refresh never saves an old copy again
+      const fresh = (ours ? fetch(e.request, { cache: 'no-cache' }) : fetch(e.request))
         .then(res => {
-          if (res.ok || res.type === 'opaque') cache.put(e.request, res.clone());
+          if ((res.ok || res.type === 'opaque') && !otherVersion) cache.put(ours ? url.origin + url.pathname : e.request, res.clone());
           return res;
         })
-        .catch(() => cached);
-      return cached || fresh;
+        .catch(() => cached || Response.error());
+      if (!cached || otherVersion) return fresh;
+      if (e.request.mode === 'navigate') return Promise.race([fresh, new Promise(r => setTimeout(r, PAGE_WAIT, cached))]);
+      return cached;
     })
   );
 });

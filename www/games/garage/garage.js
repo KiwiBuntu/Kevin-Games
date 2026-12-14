@@ -40,7 +40,7 @@
   // ---------- setup
   // Garages are built by a background worker, and the next one is always ready in advance.
   let worker = null;
-  try { worker = new Worker('lot-worker.js'); } catch (e) {}
+  try { worker = new Worker('lot-worker.js?v=50'); } catch (e) {}
   let ticket = 0;
   const ready = {}; // size -> promise of a garage
   function build(sz) {
